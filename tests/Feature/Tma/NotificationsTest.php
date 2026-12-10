@@ -249,7 +249,7 @@ class NotificationsTest extends TmaTestCase
                 'userOptions.tma.notifications.channels' => false,
                 'userOptions.tma.notifications.digest' => false,
                 'timezone' => 'Europe/Paris',
-                'locale' => 'fr_FR',
+                'locale' => 'fr',
             ])
             ->call('save')->assertHasFormErrors(['userOptions.tma.notifications.digest']);
 
@@ -259,7 +259,7 @@ class NotificationsTest extends TmaTestCase
                 'userOptions.tma.notifications.digest' => false,
                 'userOptions.tma.notifications.weekly' => false,
                 'timezone' => 'Europe/Paris',
-                'locale' => 'fr_FR',
+                'locale' => 'fr',
             ])
             ->call('save')->assertHasNoFormErrors();
 

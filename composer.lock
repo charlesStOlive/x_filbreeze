@@ -915,12 +915,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/charlesStOlive/filament-tma.git",
-                "reference": "7c5f4dbd882206efb2ecc52c099064ff2e417367"
+                "reference": "04e350d8b648bd2eabe519a5986ca389b8659a2f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/charlesStOlive/filament-tma/zipball/7c5f4dbd882206efb2ecc52c099064ff2e417367",
-                "reference": "7c5f4dbd882206efb2ecc52c099064ff2e417367",
+                "url": "https://api.github.com/repos/charlesStOlive/filament-tma/zipball/04e350d8b648bd2eabe519a5986ca389b8659a2f",
+                "reference": "04e350d8b648bd2eabe519a5986ca389b8659a2f",
                 "shasum": ""
             },
             "require": {
@@ -964,7 +964,7 @@
                 "source": "https://github.com/charlesStOlive/filament-tma/tree/master",
                 "issues": "https://github.com/charlesStOlive/filament-tma/issues"
             },
-            "time": "2026-11-19T14:06:36+00:00"
+            "time": "2026-12-09T15:35:35+00:00"
         },
         {
             "name": "charlesstolive/filament-ui",
@@ -972,12 +972,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:charlesStOlive/filament-ui.git",
-                "reference": "34e7ef0dfd79e556937587540951ea5b35f1cbf3"
+                "reference": "f944a76b0a5075dce90f9a8fdfb01ae9a8fd4c73"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/charlesStOlive/filament-ui/zipball/34e7ef0dfd79e556937587540951ea5b35f1cbf3",
-                "reference": "34e7ef0dfd79e556937587540951ea5b35f1cbf3",
+                "url": "https://api.github.com/repos/charlesStOlive/filament-ui/zipball/f944a76b0a5075dce90f9a8fdfb01ae9a8fd4c73",
+                "reference": "f944a76b0a5075dce90f9a8fdfb01ae9a8fd4c73",
                 "shasum": ""
             },
             "require": {
@@ -1016,7 +1016,7 @@
                 "source": "https://github.com/charlesStOlive/filament-ui/tree/main",
                 "issues": "https://github.com/charlesStOlive/filament-ui/issues"
             },
-            "time": "2026-10-26T10:22:05+00:00"
+            "time": "2026-11-24T22:30:47+00:00"
         },
         {
             "name": "chillerlan/php-qrcode",
