@@ -66,7 +66,7 @@ class TimeAndInstancesTest extends TmaTestCase
 
         $log->add($ticket, 120, '2026-01-30', Context::ui($agent));
         $log->add($ticket, 90, '2026-02-02', Context::ui($agent));
-        $log->add($ticket, 30, '2026-03-15', Context::ui($agent), billable: false);
+        $log->add($ticket, 30, '2026-03-15', Context::ui($agent));
 
         $this->assertSame(['total_minutes' => 240, 'by_month' => ['2026-01' => 120, '2026-02' => 90, '2026-03' => 30]], Payload::ticket($ticket)['time']);
         Event::assertDispatchedTimes(TimeEntryChanged::class, 3);
@@ -141,7 +141,7 @@ class TimeAndInstancesTest extends TmaTestCase
         Livewire::test(TimeEntriesRelationManager::class, ['ownerRecord' => $ticket, 'pageClass' => ViewTicket::class])
             ->mountAction(TestAction::make('logTime')->table())
             ->assertFormFieldHidden('message')
-            ->fillForm(['worked_on' => '2026-10-05', 'duration_hours' => 1, 'duration_minutes' => 30, 'billable' => true])
+            ->fillForm(['worked_on' => '2026-10-05', 'duration_hours' => 1, 'duration_minutes' => 30])
             ->callMountedAction()
             ->assertHasNoActionErrors();
 
@@ -197,7 +197,7 @@ class TimeAndInstancesTest extends TmaTestCase
         // La liste du temps est un composant à part : elle prévient la page, qui relit l'historique.
         $page = Livewire::test(ViewTicket::class, ['record' => $ticket->getKey()])->assertSee('Export corrigé')->assertDontSee('1 h');
         Livewire::test(TimeEntriesRelationManager::class, ['ownerRecord' => $ticket, 'pageClass' => ViewTicket::class])
-            ->callTableAction('logTime', data: ['worked_on' => now()->toDateString(), 'duration_hours' => 1, 'entry_id' => $message->getKey(), 'billable' => true])
+            ->callTableAction('logTime', data: ['worked_on' => now()->toDateString(), 'duration_hours' => 1, 'entry_id' => $message->getKey()])
             ->assertDispatched(TimeEntriesRelationManager::TIMELINE_CHANGED);
         $page->dispatch(TimeEntriesRelationManager::TIMELINE_CHANGED)->assertSee(['Export corrigé', '1 h']);
     }

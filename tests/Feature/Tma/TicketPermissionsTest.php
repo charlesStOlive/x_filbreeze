@@ -38,7 +38,7 @@ class TicketPermissionsTest extends TmaTestCase
 
         $names = Permission::query()->pluck('name');
 
-        foreach (['tma.ticket.viewany', 'tma.ticket.correspond', 'tma.ticket.handle', 'tma.ticket.force-close', 'tma.task.workflow.publish', 'tma.instance.edit', 'tma.allowance.reset', 'tma.audit.viewany'] as $permission) {
+        foreach (['tma.ticket.viewany', 'tma.ticket.correspond', 'tma.ticket.handle', 'tma.ticket.force-close', 'tma.task.workflow.publish', 'tma.instance.edit'] as $permission) {
             $this->assertContains($permission, $names);
         }
 

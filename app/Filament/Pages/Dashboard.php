@@ -2,7 +2,6 @@
 
 namespace App\Filament\Pages;
 
-use CharlesStOlive\FilamentTma\Filament\Widgets\AllowanceOverview;
 use CharlesStOlive\FilamentTma\Filament\Widgets\MySupportWidget;
 use CharlesStOlive\FilamentTma\Filament\Widgets\TimeReportWidget;
 use Filament\Pages\Dashboard as BaseDashboard;
@@ -13,13 +12,13 @@ use Filament\Widgets\WidgetConfiguration;
 
 /**
  * Le tableau de bord, en deux colonnes qui se remplissent chacune de haut en bas : à gauche, sur les deux tiers, le
- * Support (le forfait, mes tickets et mes projets, puis le suivi des temps) ; à droite le compte de l'utilisateur, puis
+ * Support (mes tickets et mes projets, puis le suivi des temps) ; à droite le compte de l'utilisateur, puis
  * les autres widgets, dans leur ordre (`$sort`). Sur un petit écran, une seule colonne, qui commence par le compte.
  */
 class Dashboard extends BaseDashboard
 {
     /** Les widgets de la colonne de gauche, dans l'ordre. */
-    protected const LEFT = [AllowanceOverview::class, MySupportWidget::class, TimeReportWidget::class];
+    protected const LEFT = [MySupportWidget::class, TimeReportWidget::class];
 
     public function getWidgetsContentComponent(): Component
     {

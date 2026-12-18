@@ -9,7 +9,7 @@ class KnowledgeBaseTest extends TmaTestCase
 {
     public function test_the_help_pages_of_the_module_are_published_and_readable(): void
     {
-        foreach (['comprendre', 'demarrer', 'tickets', 'chronologie', 'temps', 'taches', 'forfaits', 'notifications', 'synchronisation', 'droits', 'commandes', 'audit-nettoyage', 'glossaire', 'demarrer/identifiant', 'demarrer/adresse', 'tickets/pause'] as $page) {
+        foreach (['comprendre', 'demarrer', 'tickets', 'chronologie', 'temps', 'taches', 'notifications', 'synchronisation', 'droits', 'commandes', 'nettoyage', 'glossaire', 'demarrer/identifiant', 'demarrer/adresse', 'tickets/pause'] as $page) {
             $this->assertFileExists(base_path("docs/knowledge-base/fr/tma/{$page}.md"), "Page d'aide non publiée : {$page}");
         }
 
@@ -24,8 +24,6 @@ class KnowledgeBaseTest extends TmaTestCase
             \CharlesStOlive\FilamentTma\Filament\Resources\Tickets\TicketResource::class,
             \CharlesStOlive\FilamentTma\Filament\Resources\Tasks\TaskResource::class,
             \CharlesStOlive\FilamentTma\Filament\Resources\Instances\InstanceResource::class,
-            \CharlesStOlive\FilamentTma\Filament\Resources\Allowances\AllowanceResource::class,
-            \CharlesStOlive\FilamentTma\Filament\Resources\Audits\AuditResource::class,
         ] as $resource) {
             foreach ((array) $resource::getDocumentation() as $id) {
                 $this->assertNotNull(KnowledgeBase::documentable($id, 'knowledge-base'), "{$resource} : page d'aide introuvable « {$id} »");

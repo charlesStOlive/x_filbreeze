@@ -497,7 +497,7 @@ class ProjectTaskTest extends TmaTestCase
         $this->actingAs($agent);
         $note = app(Timeline::class)->add($task, EntryType::Note, '<p>Prévoir la FAQ.</p>', Context::ui($agent));
         Livewire::test(TimeEntriesRelationManager::class, ['ownerRecord' => $task, 'pageClass' => ViewTask::class])
-            ->callTableAction('logTime', data: ['worked_on' => now()->toDateString(), 'duration_hours' => 1, 'billable' => true, 'entry_id' => $note->getKey()])
+            ->callTableAction('logTime', data: ['worked_on' => now()->toDateString(), 'duration_hours' => 1, 'entry_id' => $note->getKey()])
             ->assertHasNoTableActionErrors()
             ->assertSee('Sur : Note n° 1');
         $this->assertSame(60, (int) $note->timeEntries()->sum('minutes'));
@@ -549,9 +549,9 @@ class ProjectTaskTest extends TmaTestCase
     {
         $agent = $this->agentForTasks();
         $task = $this->draftTask($agent);
-        $other = $this->draftTask($agent, ['title' => 'Espace parrain']);
+        $other = $this->draftTask($agent, ['title' => 'Espace parrain', 'non_billable' => true]);
         app(TimeLog::class)->add($task, 121, '2026-10-09', Context::ui($agent));
-        app(TimeLog::class)->add($other, 240, '2026-10-14', Context::ui($agent), billable: false);
+        app(TimeLog::class)->add($other, 240, '2026-10-14', Context::ui($agent));
 
         // Les totaux en tête, puis une ligne par saisie : qui, le jour et le mois, combien ; les boutons en icônes.
         $this->actingAs($agent);
@@ -560,7 +560,7 @@ class ProjectTaskTest extends TmaTestCase
             ->assertDontSee(['09/10/2026', 'Trier par'])
             ->assertTableActionVisible('edit', TimeEntry::query()->where('minutes', 121)->sole());
         Livewire::test(TimeEntriesRelationManager::class, ['ownerRecord' => $other, 'pageClass' => ViewTask::class])
-            ->assertSee(['Cette tâche : 4 h · Tout le projet : 0,86 j', 'Non facturable']);
+            ->assertSee('Cette tâche : 4 h (non facturable) · Tout le projet : 0,86 j');
 
         // Sans le droit de saisir : les totaux seuls, en lecture.
         $this->actingAs(User::factory()->withPermissions('panels.admin.access', 'tma.task.viewany', 'tma.task.view')->create());

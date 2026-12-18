@@ -160,10 +160,11 @@ class AgentsTest extends TmaTestCase
             ->assertJsonPath('data.time_entries.1.minutes', 60)
             ->assertJsonPath('data.time_entries.1.actor', 'Charles');
 
+        // Facturable ou non, c'est la fiche qui le dit : ce qu'envoie une application d'avant l'option est ignoré.
         $this->patchJson("/api/tma/v1/agent/tickets/DES-0001/time/{$time->ulid}", ['minutes' => 90, 'billable' => false])
             ->assertOk()
             ->assertJsonPath('data.snapshot.ticket.time.total_minutes', 120);
-        $this->assertSame([90, false], [$time->refresh()->minutes, $time->billable]);
+        $this->assertSame([90, false], [$time->refresh()->minutes, $ticket->refresh()->isNonBillable()]);
 
         // Une saisie facturée ne bouge plus ; au-delà de 24 h, non plus.
         $this->patchJson("/api/tma/v1/agent/tickets/DES-0001/time/{$invoiced->ulid}", ['delete' => true])->assertStatus(422);
@@ -289,7 +290,7 @@ class AgentsTest extends TmaTestCase
             'master.test/api/tma/v1/agent/tickets/*/time' => fn (Request $request) => $request->method() === 'GET'
                 ? Http::response(['data' => ['time_entries' => [
                     ['ulid' => 'time-ada', 'actor' => 'Ada', 'worked_on' => '2026-10-01', 'minutes' => 60, 'billable' => true, 'invoiced' => false, 'entry_ulid' => null],
-                    ['ulid' => 'time-old', 'actor' => 'Grace', 'worked_on' => '2026-09-01', 'minutes' => 30, 'billable' => false, 'invoiced' => true, 'entry_ulid' => null],
+                    ['ulid' => 'time-old', 'actor' => 'Grace', 'worked_on' => '2026-09-01', 'minutes' => 30, 'billable' => true, 'invoiced' => true, 'entry_ulid' => null],
                 ]]])
                 : Http::response($snapshot(150), 201),
         ]);
@@ -299,12 +300,13 @@ class AgentsTest extends TmaTestCase
             ->assertDontSeeLivewire(TimeEntriesRelationManager::class);
 
         Livewire::test(AgentTimeEntries::class, ['record' => $ticket])
-            ->assertSee(['Ce ticket : 1,5 h', 'Ada', '1 h', 'Grace', '30 min', 'Non facturable · Facturée'])
+            ->assertSee(['Ce ticket : 1,5 h', 'Ada', '1 h', 'Grace', '30 min', 'Facturée'])
+            ->assertDontSee('non facturable', false)
             // Une saisie facturée ne bouge plus.
             ->assertActionVisible(TestAction::make('edit')->table('time-ada'))
             ->assertActionHidden(TestAction::make('edit')->table('time-old'))
             ->assertActionHidden(TestAction::make('delete')->table('time-old'))
-            ->callAction(TestAction::make('logTime')->table(), ['worked_on' => now()->toDateString(), 'duration_hours' => 1, 'billable' => true])
+            ->callAction(TestAction::make('logTime')->table(), ['worked_on' => now()->toDateString(), 'duration_hours' => 1])
             ->assertNotified('Temps enregistré chez le Support');
         $this->assertSame(150, $ticket->refresh()->time_total_minutes);
         // Sur un ticket, le temps n'a pas de texte : ici, il porte sur la fiche entière.
