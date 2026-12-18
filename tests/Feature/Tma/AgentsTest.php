@@ -325,4 +325,30 @@ class AgentsTest extends TmaTestCase
         Http::assertSent(fn (Request $request): bool => $request->method() === 'PATCH' && ($request->data()['delete'] ?? null) === true);
         $this->assertSame(60, $ticket->refresh()->time_total_minutes);
     }
+
+    /** Sur une tâche, la fenêtre a en plus l'éditeur du nouveau message : la ligne (lue dans le maître, un tableau) doit lui aller. */
+    public function test_in_the_client_a_support_member_changes_time_on_a_task(): void
+    {
+        $this->asClient();
+        config(['filament-tma.master.url' => 'https://master.test', 'filament-tma.master.token' => 'jeton-instance']);
+        $charles = $this->person('charles@notilac.fr', 'tma.*');
+        Agent::create(['user_id' => $charles->getKey(), 'email' => $charles->email, 'name' => 'Charles', 'master_uid' => self::MASTER_UID, 'master_user_id' => '1', 'token' => 'jeton-agent-charles', 'linked_at' => now()]);
+        $task = ProjectTask::query()->create(['number' => 'T-0001', 'target_instance_uid' => self::CLIENT_UID, 'title' => 'Maquettes', 'state' => 'in_progress', 'published_at' => now()]);
+        Http::fake([
+            'master.test/api/tma/v1/agent/tickets/*/time/*' => fn () => Http::response(['data' => ['snapshot' => Payload::snapshot($task->refresh())]]),
+            'master.test/api/tma/v1/agent/tickets/*/time' => Http::response(['data' => ['time_entries' => [
+                ['ulid' => 'time-ada', 'actor' => 'Ada', 'worked_on' => '2026-10-01', 'minutes' => 60, 'billable' => true, 'invoiced' => false, 'entry_ulid' => null],
+            ]]]),
+        ]);
+
+        $this->actingAs($charles);
+        Livewire::test(AgentTimeEntries::class, ['record' => $task])
+            ->mountAction(TestAction::make('edit')->table('time-ada'))
+            ->assertSchemaComponentVisible('message', 'mountedActionSchema0')
+            ->setActionData(['duration_minutes' => 30, 'message' => '<p>Page d’accueil</p>'])
+            ->callMountedAction()
+            ->assertHasNoActionErrors()
+            ->assertNotified('Temps modifié chez le Support');
+        Http::assertSent(fn (Request $request): bool => $request->method() === 'PATCH' && $request['minutes'] === 90 && str_contains($request['summary'], 'Page d’accueil'));
+    }
 }
