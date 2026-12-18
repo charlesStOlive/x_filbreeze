@@ -143,6 +143,34 @@ class MyDayTest extends TmaTestCase
             ->assertSee('DES-0004');
     }
 
+    public function test_a_task_created_late_counts_from_its_start(): void
+    {
+        $this->actingAs($this->me());
+
+        // Créées aujourd'hui (le 14) : l'une commencée le 9, l'autre sans début saisi, la dernière prévue pour le 20.
+        $late = $this->task('Commencée le 9', createdOn: '2026-12-14');
+        $late->update(['starts_on' => '2026-12-09']);
+        $this->task('Sans début', createdOn: '2026-12-14');
+        $this->task('Prévue le 20', createdOn: '2026-12-14')->update(['starts_on' => '2026-12-20']);
+        // Créée et terminée aujourd'hui, pour un travail du 10.
+        $this->task('Finie après coup', 'done', createdOn: '2026-12-14', doneOn: '2026-12-14')->update(['starts_on' => '2026-12-10']);
+
+        Livewire::withQueryParams(['day' => '2026-12-08'])->test(MyDay::class)
+            ->assertDontSee(['T-0001', 'T-0002', 'T-0003', 'T-0004']);
+        Livewire::withQueryParams(['day' => '2026-12-09'])->test(MyDay::class)
+            ->assertSee('T-0001')
+            ->assertDontSee(['T-0002', 'T-0003', 'T-0004'])
+            // Le temps s'y saisit au jour montré.
+            ->mountAction(TestAction::make('logTime')->table('task-'.$late->getKey()))
+            ->assertActionDataSet(['worked_on' => '2026-12-09']);
+        Livewire::withQueryParams(['day' => '2026-12-10'])->test(MyDay::class)
+            ->assertSee(['T-0001', 'T-0004'])
+            ->assertDontSee(['T-0002', 'T-0003']);
+        // Le jour de la création, toutes y sont, même celle dont le début est à venir.
+        Livewire::withQueryParams(['day' => '2026-12-14'])->test(MyDay::class)
+            ->assertSee(['T-0001', 'T-0002', 'T-0003', 'T-0004']);
+    }
+
     public function test_time_is_logged_on_the_day_shown(): void
     {
         $this->actingAs($this->me());

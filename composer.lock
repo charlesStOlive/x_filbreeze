@@ -915,12 +915,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/charlesStOlive/filament-tma.git",
-                "reference": "ea027a3418f80eb19b1731d9f1229a27eb002fb2"
+                "reference": "f02baf7cd4ce3688e17efaca0122689575664bd3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/charlesStOlive/filament-tma/zipball/ea027a3418f80eb19b1731d9f1229a27eb002fb2",
-                "reference": "ea027a3418f80eb19b1731d9f1229a27eb002fb2",
+                "url": "https://api.github.com/repos/charlesStOlive/filament-tma/zipball/f02baf7cd4ce3688e17efaca0122689575664bd3",
+                "reference": "f02baf7cd4ce3688e17efaca0122689575664bd3",
                 "shasum": ""
             },
             "require": {
@@ -964,7 +964,7 @@
                 "source": "https://github.com/charlesStOlive/filament-tma/tree/master",
                 "issues": "https://github.com/charlesStOlive/filament-tma/issues"
             },
-            "time": "2026-12-18T10:15:39+00:00"
+            "time": "2026-12-18T11:25:07+00:00"
         },
         {
             "name": "charlesstolive/filament-ui",
