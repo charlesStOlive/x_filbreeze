@@ -118,6 +118,9 @@ class HostedNotificationsTest extends TmaTestCase
         $this->assertArrayNotHasKey('priority', $notice->data);
         $this->assertStringContainsString('/ext/', (string) $notice->url());
         Notification::assertSentTo($this->ada, NoticeNotification::class);
+        $mail = (string) (new NoticeNotification($notice))->toMail($this->ada)->render();
+        $this->assertStringContainsString('/ext/', $mail);
+        $this->assertStringNotContainsString('/admin/', $mail, 'Le lien des réglages mène à son profil.');
 
         $this->actingAs($this->ada);
         $this->workflow()->run($ticket->refresh(), 'answer', ['answer' => '<p>Firefox</p>'], Context::ui($this->ada));

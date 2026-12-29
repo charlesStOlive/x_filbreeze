@@ -23,6 +23,7 @@ use CharlesStOlive\FilamentTma\Models\Project;
 use CharlesStOlive\FilamentTma\Models\ProjectTask;
 use CharlesStOlive\FilamentTma\Models\Ticket;
 use CharlesStOlive\FilamentTma\Models\TimeEntry;
+use CharlesStOlive\FilamentTma\Notifications\HostedInvitation;
 use CharlesStOlive\FilamentTma\Support\Addressables;
 use CharlesStOlive\FilamentTma\Support\HostedAccounts;
 use CharlesStOlive\FilamentTma\Support\HostedPanel;
@@ -351,10 +352,26 @@ class HostedClientTest extends TmaTestCase
         $this->assertSame($this->abc->uid, Viewpoint::hostedUid($ada));
         $this->assertSame(['Client EXT'], $ada->getRoleNames()->all());
 
+        // Son invitation est partie avec le compte : en français, vers son panel, avec un lien qui sert vraiment.
+        Notification::assertSentTo($ada, HostedInvitation::class, function (HostedInvitation $invitation) use ($ada): bool {
+            $html = (string) $invitation->toMail($ada)->render();
+            $this->assertStringContainsString('Bienvenue Ada', $html);
+            $this->assertStringContainsString('ABC', $html);
+            $this->assertStringContainsString('/ext/password-reset/reset', $html);
+            $this->assertStringNotContainsString('/admin', $html);
+
+            return true;
+        });
+        $manager->callTableAction('addUser', data: ['name' => 'Bob', 'email' => 'bob@client.test', 'invite' => false]);
+        $bob = User::query()->where('email', 'bob@client.test')->sole();
+        Notification::assertNotSentTo($bob, HostedInvitation::class);
+        $this->assertTrue(HostedAccounts::invite($bob));
+        $this->assertFalse(HostedAccounts::invite($bob), 'Pas deux invitations de suite.');
+
         // Une adresse déjà prise, celle d'un compte interne par exemple, n'est jamais rattachée.
         $manager->callTableAction('addUser', data: ['name' => 'Moi', 'email' => $support->email]);
         $this->assertNull(Viewpoint::hostedUid($support));
-        $this->assertSame(1, HostedUser::query()->count());
+        $this->assertSame(2, HostedUser::query()->count());
     }
 
     public function test_a_hosted_client_is_created_with_a_prefix_and_no_service_account(): void
