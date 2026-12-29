@@ -9,8 +9,10 @@ use CharlesStOlive\FilamentTma\Models\Ticket;
 use CharlesStOlive\FilamentTma\Support\Terms;
 use CharlesStOlive\FilamentTma\Workflow\Context;
 use CharlesStOlive\FilamentTma\Workflow\TicketWorkflow;
+use Filament\Actions\Testing\TestAction;
 use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Features\SupportTesting\Testable;
 use Spatie\Permission\PermissionRegistrar;
 use Tests\TestCase;
 
@@ -76,6 +78,18 @@ abstract class TmaTestCase extends TestCase
     protected function fromClient(?Actor $actor = null): Context
     {
         return Context::api($actor ?? $this->clientActor(), self::CLIENT_UID, fromMaster: false);
+    }
+
+    /**
+     * `callAction()` pas à pas, pour une deuxième fenêtre dans un même test : Filament (5.12) y laisse une référence sur
+     * l'action montée, `callAction()` ne reconnaît plus sa fenêtre et rend la main sans rien envoyer. Relire le composant
+     * suffit ; dans le navigateur, chaque requête le fait.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    protected function callFreshAction(Testable $component, TestAction $action, array $data): Testable
+    {
+        return $component->mountAction($action)->refresh()->fillForm($data)->callMountedAction();
     }
 
     protected function workflow(): TicketWorkflow

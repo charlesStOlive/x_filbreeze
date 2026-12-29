@@ -24,6 +24,7 @@ use Filament\Forms\Components\TableSelect;
 use Filament\Forms\Components\TableSelect\Livewire\TableSelectLivewireComponent;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Client\Request;
+use Illuminate\Routing\Route;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -71,6 +72,8 @@ class ProjectTicketsTest extends TmaTestCase
      */
     private function assertModalShows(Testable $component, array $texts): void
     {
+        // Hors d'une requête Livewire : sinon Filament (5.12) cherche le panel d'origine du tableau de la fenêtre, et répond 404.
+        request()->setRouteResolver(fn (): ?Route => null);
         $blade = app(ExtendBlade::class);
         $blade->startLivewireRendering($component->instance());
 

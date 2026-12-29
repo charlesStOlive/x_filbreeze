@@ -212,16 +212,14 @@ class MyDayTest extends TmaTestCase
         $this->assertSame([$task->getKey(), 420, null], [$time->subject_id, $time->minutes, $time->entry_id]);
 
         // Avec ce qui a été fait : un nouveau message de la tâche.
-        Livewire::test(MyDay::class)
-            ->callAction($log, ['duration_hours' => 2, 'message' => '<p>Page d’accueil</p>'])
+        $this->callFreshAction(Livewire::test(MyDay::class), $log, ['duration_hours' => 2, 'message' => '<p>Page d’accueil</p>'])
             ->assertHasNoActionErrors();
         $time = TimeEntry::query()->latest('id')->first();
         $this->assertSame(120, $time->minutes);
         $this->assertStringContainsString('Page d’accueil', $time->entry->body);
 
         // Sur un message déjà là.
-        Livewire::test(MyDay::class)
-            ->callAction($log, ['duration_minutes' => 10, 'entry_id' => $time->entry_id])
+        $this->callFreshAction(Livewire::test(MyDay::class), $log, ['duration_minutes' => 10, 'entry_id' => $time->entry_id])
             ->assertHasNoActionErrors();
         $this->assertSame($time->entry_id, TimeEntry::query()->latest('id')->first()->entry_id);
         $this->assertSame(1, $task->entries()->count());

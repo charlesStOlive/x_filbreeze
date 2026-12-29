@@ -153,6 +153,8 @@ class TimeAndInstancesTest extends TmaTestCase
 
         Livewire::test(TimeEntriesRelationManager::class, ['ownerRecord' => $ticket, 'pageClass' => ViewTicket::class])
             ->mountTableAction('edit', $entry)
+            // Le composant relu : voir `callFreshAction()`.
+            ->refresh()
             ->assertTableActionDataSet(['duration_days' => null, 'duration_hours' => 1, 'duration_minutes' => 30])
             ->setTableActionData(['duration_hours' => 2, 'duration_minutes' => null])
             ->callMountedTableAction()

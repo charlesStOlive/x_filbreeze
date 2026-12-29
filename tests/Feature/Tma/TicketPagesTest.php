@@ -402,8 +402,8 @@ class TicketPagesTest extends TmaTestCase
 
         // Son auteur la montre à tous.
         $this->actingAs($author);
-        Livewire::test(ViewTicket::class, ['record' => $ticket->getKey()])
-            ->callAction(TestAction::make('editNote')->arguments(['note' => $note->getKey()]), ['body' => '<p>Le client a oublié son cache.</p>', 'private' => false])
+        $this->callFreshAction(Livewire::test(ViewTicket::class, ['record' => $ticket->getKey()]), TestAction::make('editNote')->arguments(['note' => $note->getKey()]),
+            ['body' => '<p>Le client a oublié son cache.</p>', 'private' => false])
             ->assertNotified('Note n° 1 modifiée');
         $this->assertFalse($note->refresh()->private);
     }
