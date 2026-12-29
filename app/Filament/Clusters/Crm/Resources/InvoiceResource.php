@@ -35,7 +35,6 @@ use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Forms\Components\MarkdownEditor;
 use App\Filament\Components\Tables\DateColumn;
 use Filament\Forms\Components\Builder as FormBuilder;
-use App\Filament\Infolists\Components\MermaidDiagramEntry;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use App\Filament\Clusters\Crm\Resources\InvoiceResource\Pages;
 use A909M\FilamentStateFusion\Tables\Filters\StateFusionSelectFilter;
@@ -53,11 +52,10 @@ class InvoiceResource extends Resource
 
     protected static bool $permissionStateVisibility = false;
 
-    protected static array $specificPermissions = ['duplicate', 'debug', 'qonto.draft', 'qonto.send', 'qonto.sync-status'];
+    protected static array $specificPermissions = ['duplicate', 'qonto.draft', 'qonto.send', 'qonto.sync-status'];
 
     protected static array $permissionLabels = [
         'duplicate' => 'Dupliquer',
-        'debug' => 'Outils de mise au point (voir le schéma, test Mermaid)',
         'qonto.draft' => 'Créer ou mettre à jour le brouillon',
         'qonto.send' => 'Envoyer la facture électronique',
         'qonto.sync-status' => 'Synchroniser le statut',
@@ -195,30 +193,6 @@ class InvoiceResource extends Resource
                     }),
                 EditAction::make()
                     ->iconButton(),
-                Action::make('voir_schema')
-                    ->authorize(static::class.'.debug')
-                    ->iconButton()
-                    ->label('Voir le schéma')
-                    ->icon('heroicon-o-chart-bar')
-                    ->color('info')
-                    ->modalHeading('Diagramme des États - Invoice')
-                    ->modalDescription('Visualisation des états et transitions du modèle Invoice')
-                    ->schema([
-                        \App\Filament\Infolists\Components\MermaidDiagramEntry::make('states_diagram')
-                            ->modelClass(Invoice::class)
-                            ->height('500px')
-                            ->theme('default')
-                            ->lazy()
-                    ])
-                    ->modalWidth('7xl'),
-                Action::make('test_mermaid')
-                    ->authorize(static::class.'.debug')
-                    ->iconButton()
-                    ->label('Test Mermaid')
-                    ->icon('heroicon-o-bug-ant')
-                    ->color('warning')
-                    ->url(fn(Invoice $record): string => InvoiceResource::getUrl('view', ['record' => $record]))
-                    ->openUrlInNewTab(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
@@ -869,44 +843,6 @@ class InvoiceResource extends Resource
         ];
     }
 
-    public static function infolist(Schema $schema): Schema
-    {
-        return $schema
-            ->components([
-                Section::make('Diagramme des États - API FilamentStateFusion')
-                    ->description('Utilise l\'API FilamentStateFusion pour récupérer les données')
-                    ->schema([
-                        MermaidDiagramEntry::make('states_diagram')
-                            ->modelClass(Invoice::class)
-                            ->height('500px')
-                            ->theme('default')
-                            ->type('flowchart')     // Options: flowchart, graph, stateDiagram, journey, gantt
-                            ->direction('TB')       // Options: LR, RL, TB (TD), BT  
-                            ->lazy()
-                    ])
-                    ->collapsible(),
-
-                Section::make('Diagramme des États - Trait HasMermaidStateDiagram')
-                    ->description('Utilise directement le trait HasMermaidStateDiagram du modèle Invoice')
-                    ->schema([
-                        MermaidDiagramEntry::make('states_diagram_trait')
-                            ->label('États et Transitions (Trait)')
-                            ->apiEndpoint(function (Invoice $record) {
-                                return route('api.states.mermaid-json-from-trait', [
-                                    'model' => 'Invoice',
-                                    'id' => $record->id ?? 'new'
-                                ]);
-                            })
-                            ->height('500px')
-                            ->theme('default')
-                            ->type('flowchart')
-                            ->direction('LR')       // Direction horizontale pour différencier
-                            ->lazy()
-                    ])
-                    ->collapsible()
-            ]);
-    }
-
     public static function getEloquentQuery(): EloquentBuilder
     {
         return parent::getEloquentQuery()
@@ -924,7 +860,6 @@ class InvoiceResource extends Resource
             'index' => ListInvoices::route('/'),
             'edit' => EditInvoice::route('/{record}/edit'),
             'preview-pdf' => PreviewPdf::route('/{record}/preview-pdf'),
-            'view' => Pages\ViewInvoice::route('/{record}'),
         ];
     }
 }

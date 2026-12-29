@@ -11,7 +11,6 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Support\Str;
 use App\Models\States\SupplierInvoice\SupplierInvoiceState;
-use CharlesStOlive\FilamentStateFusionEnhanced\Traits\HasMermaidStateDiagram;
 
 /**
  * @mixin IdeHelperSupplierInvoice
@@ -21,7 +20,6 @@ class SupplierInvoice extends Model implements HasMedia
     use HasFactory;
     use InteractsWithMedia;
     use HasStates;
-    use HasMermaidStateDiagram;
 
     /**
      * The table associated with the model.

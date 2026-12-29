@@ -44,8 +44,6 @@ class PublicRoutesTest extends TestCase
         return [
             'courriel' => ['/tt/email/invoice/1'],
             'pdf' => ['/tt/pdf/invoice/x/1'],
-            'états' => ['/api/states'],
-            'schéma' => ['/api/states/Invoice/mermaid-json'],
             'aperçu' => ['/filament-peek/preview?token=x'],
         ];
     }

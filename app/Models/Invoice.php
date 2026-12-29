@@ -7,7 +7,6 @@ use App\Models\Contact;
 
 use App\Traits\CorrectableWithItems;
 use CharlesStOlive\FilamentPrism\Support\CorrectionSubject;
-use CharlesStOlive\FilamentStateFusionEnhanced\Traits\HasMermaidStateDiagram;
 use Spatie\ModelStates\HasStates;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\States\Invoice\InvoiceState;
@@ -21,7 +20,6 @@ class Invoice extends Model implements CorrectionSubject
 {
     use HasFactory;
     use CorrectableWithItems;
-    use HasMermaidStateDiagram;
     use HasStates;
 
 

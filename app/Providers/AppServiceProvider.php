@@ -18,9 +18,7 @@ use Filament\Infolists\Components\ImageEntry;
 use Filament\Schemas\Components\Fieldset;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Components\Section;
-use Filament\Support\Assets\AlpineComponent;
 use Filament\Support\Colors\Color;
-use Filament\Support\Facades\FilamentAsset;
 use Filament\Support\Facades\FilamentColor;
 use Filament\Support\Facades\FilamentView;
 use Filament\Tables\Columns\ImageColumn;
@@ -110,9 +108,6 @@ class AppServiceProvider extends ServiceProvider
 
         Section::configureUsing(fn (Section $section) => $section
             ->columnSpanFull());
-        FilamentAsset::register([
-            AlpineComponent::make('mermaid-diagram', __DIR__.'/../../resources/js/dist/components/mermaid-diagram.js')->loadedOnRequest(),
-        ]);
         FilamentColor::register([
             'indigo' => Color::Fuchsia,
         ]);

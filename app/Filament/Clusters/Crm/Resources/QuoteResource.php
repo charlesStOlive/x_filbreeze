@@ -48,11 +48,10 @@ class QuoteResource extends Resource
 
     protected static bool $permissionStateVisibility = false;
 
-    protected static array $specificPermissions = ['duplicate', 'debug', 'versions.create', 'versions.activate', 'versions.clean'];
+    protected static array $specificPermissions = ['duplicate', 'versions.create', 'versions.activate', 'versions.clean'];
 
     protected static array $permissionLabels = [
         'duplicate' => 'Dupliquer',
-        'debug' => 'Outils de mise au point (voir le schéma)',
         'versions.create' => 'Créer une nouvelle version',
         'versions.activate' => 'Activer une version',
         'versions.clean' => 'Nettoyer les autres versions',
@@ -112,22 +111,6 @@ class QuoteResource extends Resource
             ->recordActions([
                 EditAction::make()
                     ->iconButton(),
-                Action::make('voir_schema')
-                    ->authorize(static::class.'.debug')
-                    ->iconButton()
-                    ->label('Voir le schéma')
-                    ->icon('heroicon-o-chart-bar')
-                    ->color('info')
-                    ->modalHeading('Diagramme des États - Quote')
-                    ->modalDescription('Visualisation des états et transitions du modèle Quote')
-                    ->schema([
-                        \App\Filament\Infolists\Components\MermaidDiagramEntry::make('states_diagram')
-                            ->modelClass(Quote::class)
-                            ->height('500px')
-                            ->theme('default')
-                            ->lazy()
-                    ])
-                    ->modalWidth('7xl'),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

@@ -176,4 +176,4 @@ Voir : `app/Models/States/SupplierInvoice/SupplierInvoiceState.php`
 Ce système utilise le package **filament-state-fusion-enhanced** qui combine :
 - `spatie/laravel-model-states` pour la gestion des états
 - `a909m/filament-statefusion` pour l'intégration Filament
-- Fonctionnalités avancées : diagrammes Mermaid, analyse d'états, etc.
+- Fonctionnalités avancées : boutons de changement d'état, formulaires de transition, etc.
