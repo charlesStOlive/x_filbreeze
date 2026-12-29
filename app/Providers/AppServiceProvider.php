@@ -3,12 +3,15 @@
 namespace App\Providers;
 
 use App\Listeners\SupplierInvoiceFileAdded;
+use App\Http\Middleware\ClosedByDefault;
 use App\Livewire\KnowledgeBaseModals;
 use App\Models\Company;
 use App\Models\User;
+use CharlesStOlive\FilamentPermissionManager\Support\IsolatedPanels;
 use CharlesStOlive\FilamentPermissionManager\Support\RoleScopedPermissions;
 use CharlesStOlive\FilamentPrism\Filament\Resources\AiInteractions\AiInteractionResource;
 use CharlesStOlive\FilamentPrism\Support\AiAccess;
+use CharlesStOlive\FilamentTma\Support\Viewpoint;
 use App\Policies\CompanyPolicy;
 use Filament\Forms\Components\FileUpload;
 use Filament\Infolists\Components\ImageEntry;
@@ -23,11 +26,13 @@ use Filament\Support\Facades\FilamentView;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Table;
 use Filament\View\PanelsRenderHook;
+use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\View\View;
+use Laravel\Fortify\Fortify;
 use Livewire\Livewire;
 use Spatie\MediaLibrary\MediaCollections\Events\MediaHasBeenAddedEvent;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
@@ -40,6 +45,10 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         // Application services (les services Infrastructure sont maintenant dans le package msgraph-filament)
+
+        // On ne se connecte que par les panels : la route /login de Fortify ouvrait une session sans leur double
+        // authentification.
+        Fortify::ignoreRoutes();
     }
 
     /**
@@ -49,8 +58,14 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(Company::class, CompanyPolicy::class);
 
+        // Les écrans Livewire hors des panels revérifient l'accès à chaque échange, pas seulement à l'ouverture.
+        Livewire::addPersistentMiddleware([ClosedByDefault::class]);
+
         // La fenêtre d'aide ne se vide plus pendant qu'elle se referme : va avec la vue « modals » surchargée (voir la classe).
         Livewire::component('modals', KnowledgeBaseModals::class);
+
+        // Un compte de l'espace EXT sans client rattaché ne voit rien du TMA : il ne passe jamais pour le Support.
+        Viewpoint::resolveHostedUsing(fn (Authenticatable $user): ?string => IsolatedPanels::forUser($user) === 'ext' ? '' : null);
 
         // Demandes et consommation IA : en plus des siennes, on voit celles des utilisateurs des rôles dont on a
         // la permission `aiinteraction.viewrole.{rôle}` (créées par rôle, filament-permission-manager). « Tout voir »

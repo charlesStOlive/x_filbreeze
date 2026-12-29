@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    // L'espace des clients sans application (ExtPanelProvider) : son domaine (ext.notilac.fr) ; vide, à l'adresse /ext.
+    'ext_domain' => env('EXT_DOMAIN'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

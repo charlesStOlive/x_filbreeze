@@ -13,7 +13,12 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        // Hors des panels (les fichiers du TMA…), un visiteur se connecte par l'administration.
+        $middleware->redirectGuestsTo(fn (): string => route('filament.admin.auth.login'));
+
+        // Une route est fermée tant que config/public-routes.php ne l'ouvre pas.
+        $middleware->web(append: [\App\Http\Middleware\ClosedByDefault::class]);
+        $middleware->api(append: [\App\Http\Middleware\ClosedByDefault::class]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->shouldRenderJsonWhen(

@@ -46,8 +46,9 @@ Sans `viewany`, les autres actions ne servent à rien : l'entrée du menu n'appa
 Une permission qui finit par `*` vaut toutes celles qui commencent comme elle :
 
 - `administration.user.*` : tout sur les utilisateurs ;
-- `administration.*` : tout dans la rubrique Administration ;
-- `panels.*` : l'entrée dans tous les panels.
+- `administration.*` : tout dans la rubrique Administration.
+
+L'entrée des panels n'a pas de joker : `panels.*` n'existe pas.
 
 Un joker est pratique, mais large : il donne aussi les droits de modifier et de supprimer, et ceux de toute page ou
 action ajoutée plus tard sous ce nom. Il vaut aussi pour l'API.

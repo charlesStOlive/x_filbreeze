@@ -104,6 +104,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Clients hébergés (mode maître)
+    |--------------------------------------------------------------------------
+    |
+    | Un client sans application a ses comptes ici, dans un panel à lui (docs/ESPACE-EXT.md de filament-tma). panel :
+    | l'identifiant de ce panel (ExtPanelProvider). role : le rôle donné aux comptes créés sur la fiche d'un client ; ses
+    | droits : `isolated_panels.ext` de config/filament-permission-manager.php.
+    |
+    */
+
+    'hosted' => [
+        'panel' => 'ext',
+        'role' => 'Client EXT',
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Temps
     |--------------------------------------------------------------------------
     |

@@ -70,6 +70,17 @@ de tout un domaine.
 Il faut au rôle l'entrée du panel, en haut de l'écran : **Entrée des panels** (l'administration, le centre d'aide…).
 Voir [Ce que chaque permission ouvre](#modal-permissions.acces).
 
+## Interne ou panel extérieur
+
+Quand l'application a un panel pour des personnes de l'extérieur, un rôle a un **Type**, choisi à sa création et qui ne
+change plus :
+
+- **Interne** : tous les droits de l'application, sauf l'entrée du panel extérieur ;
+- **Panel …** : l'entrée de ce panel, et seulement les permissions prévues pour lui, une par une.
+
+Une même personne ne peut pas avoir les deux : l'enregistrement le refuse. Et si un mélange arrivait autrement (import,
+commande), elle n'aurait que les droits du panel extérieur.
+
 ## Autres permissions
 
 La dernière rubrique, repliée, montre les permissions qui ne correspondent à aucun écran actuel : anciennes,

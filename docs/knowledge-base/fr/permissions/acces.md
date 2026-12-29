@@ -9,7 +9,12 @@ order: 40
 ## Entrer dans un panel
 
 Chaque panel (l'administration, l'aide…) a sa permission d'entrée : `panels.{panel}.access`, par exemple
-`panels.admin.access`. Sans elle, la connexion à ce panel est refusée. `panels.*` ouvre tous les panels.
+`panels.admin.access`. Sans elle, la connexion à ce panel est refusée. Chaque panel se donne un par un : il n'y a pas de
+joker pour les ouvrir tous.
+
+Un **panel extérieur** (pour des clients, par exemple) est étanche : seuls ses propres comptes y entrent, et ils
+n'entrent nulle part ailleurs. Le Super Admin, lui, entre partout. Voir
+[Créer et modifier un rôle](#modal-permissions.roles).
 
 ## Les listes (utilisateurs, rôles, fiches métier…)
 

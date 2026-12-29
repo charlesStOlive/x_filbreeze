@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use Log;
+use Filament\Facades\Filament;
 use Livewire\Component;
 use Illuminate\Support\Str;
 use App\Services\Pdf\Base\PdfRenderer;
@@ -18,6 +19,9 @@ class PdfTemplateTester extends Component
 
     public function mount(string $modelclass, string $templateKey, int $modelId): void
     {
+        // Un compte de l'espace EXT a aussi une session : cette page est à l'administration.
+        abort_unless((bool) auth()->user()?->canAccessPanel(Filament::getPanel('admin')), 403);
+
         $this->modelclass = $modelclass;
         $this->key = $templateKey;
         $this->modelId = $modelId;

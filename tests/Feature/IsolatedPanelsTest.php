@@ -232,7 +232,7 @@ class IsolatedPanelsTest extends TestCase
 
         $this->assertFalse($this->admits($user, 'admin'));
 
-        config(['filament-permission-manager.isolated_panels' => [self::PANEL => []]]);
+        config(['filament-permission-manager.isolated_panels' => [self::PANEL => [], 'ext' => []]]);
         $migration = require base_path('vendor/charlesstolive/filament-permission-manager/database/migrations/2026_12_29_000001_replace_panels_wildcard.php');
         $migration->up();
 

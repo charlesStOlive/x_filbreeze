@@ -135,6 +135,25 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Panels étanches
+    |--------------------------------------------------------------------------
+    |
+    | L'espace EXT (/ext) des clients sans application : ses rôles n'ont que ces permissions, et ne se mélangent jamais à
+    | ceux de l'administration (Support\IsolatedPanels). Ce sont les droits d'un correspondant dans une application
+    | cliente. Une permission ajoutée ici se donne ensuite au rôle, dans l'écran des rôles.
+    |
+    */
+    'isolated_panels' => [
+        'ext' => [
+            'tma.ticket.viewany', 'tma.ticket.view', 'tma.ticket.create', 'tma.ticket.edit', 'tma.ticket.delete',
+            'tma.ticket.correspond', 'tma.ticket.note', 'tma.ticket.remind',
+            'tma.project.viewany', 'tma.project.view',
+            'tma.task.viewany', 'tma.task.view', 'tma.task.comment', 'tma.task.note', 'tma.task.time-report',
+        ],
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | User Settings
     |--------------------------------------------------------------------------
     |
