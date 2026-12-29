@@ -548,12 +548,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:charlesStOlive/filament-msgraph-email.git",
-                "reference": "383083128483a74d2030bd9ad2efba204d599c68"
+                "reference": "501f6a950e678910a0edeeb85bf7798abb42a769"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/charlesStOlive/filament-msgraph-email/zipball/383083128483a74d2030bd9ad2efba204d599c68",
-                "reference": "383083128483a74d2030bd9ad2efba204d599c68",
+                "url": "https://api.github.com/repos/charlesStOlive/filament-msgraph-email/zipball/501f6a950e678910a0edeeb85bf7798abb42a769",
+                "reference": "501f6a950e678910a0edeeb85bf7798abb42a769",
                 "shasum": ""
             },
             "require": {
@@ -601,7 +601,7 @@
                 "source": "https://github.com/charlesStOlive/filament-msgraph-email/tree/master",
                 "issues": "https://github.com/charlesStOlive/filament-msgraph-email/issues"
             },
-            "time": "2026-09-30T10:08:59+00:00"
+            "time": "2026-12-29T14:05:28+00:00"
         },
         {
             "name": "charlesstolive/filament-permission-manager",
@@ -609,12 +609,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:charlesStOlive/filament-permission-manager.git",
-                "reference": "03a68dac22cbfb380a9991f5d2df2b12fe0f6d4a"
+                "reference": "654fb8b4bf7d29fab9f948e708a93fcca4eb77ab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/charlesStOlive/filament-permission-manager/zipball/03a68dac22cbfb380a9991f5d2df2b12fe0f6d4a",
-                "reference": "03a68dac22cbfb380a9991f5d2df2b12fe0f6d4a",
+                "url": "https://api.github.com/repos/charlesStOlive/filament-permission-manager/zipball/654fb8b4bf7d29fab9f948e708a93fcca4eb77ab",
+                "reference": "654fb8b4bf7d29fab9f948e708a93fcca4eb77ab",
                 "shasum": ""
             },
             "require": {
@@ -702,7 +702,7 @@
                 "source": "https://github.com/charlesStOlive/filament-permission-manager/tree/main",
                 "issues": "https://github.com/charlesStOlive/filament-permission-manager/issues"
             },
-            "time": "2026-11-18T13:57:09+00:00"
+            "time": "2026-12-29T14:01:56+00:00"
         },
         {
             "name": "charlesstolive/filament-prism",
@@ -915,12 +915,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/charlesStOlive/filament-tma.git",
-                "reference": "5a1a0f132cfe866c1139c8bce8f5599877eb749f"
+                "reference": "8a28eeddff65aef772b8be8759c9d2bf7aaa825f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/charlesStOlive/filament-tma/zipball/5a1a0f132cfe866c1139c8bce8f5599877eb749f",
-                "reference": "5a1a0f132cfe866c1139c8bce8f5599877eb749f",
+                "url": "https://api.github.com/repos/charlesStOlive/filament-tma/zipball/8a28eeddff65aef772b8be8759c9d2bf7aaa825f",
+                "reference": "8a28eeddff65aef772b8be8759c9d2bf7aaa825f",
                 "shasum": ""
             },
             "require": {
@@ -964,7 +964,7 @@
                 "source": "https://github.com/charlesStOlive/filament-tma/tree/master",
                 "issues": "https://github.com/charlesStOlive/filament-tma/issues"
             },
-            "time": "2026-12-18T12:20:24+00:00"
+            "time": "2026-12-29T14:15:55+00:00"
         },
         {
             "name": "charlesstolive/filament-ui",
@@ -972,12 +972,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:charlesStOlive/filament-ui.git",
-                "reference": "f944a76b0a5075dce90f9a8fdfb01ae9a8fd4c73"
+                "reference": "eb486dc0dc13fbabe7e5f9cb3b66345cf4438937"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/charlesStOlive/filament-ui/zipball/f944a76b0a5075dce90f9a8fdfb01ae9a8fd4c73",
-                "reference": "f944a76b0a5075dce90f9a8fdfb01ae9a8fd4c73",
+                "url": "https://api.github.com/repos/charlesStOlive/filament-ui/zipball/eb486dc0dc13fbabe7e5f9cb3b66345cf4438937",
+                "reference": "eb486dc0dc13fbabe7e5f9cb3b66345cf4438937",
                 "shasum": ""
             },
             "require": {
@@ -1016,7 +1016,7 @@
                 "source": "https://github.com/charlesStOlive/filament-ui/tree/main",
                 "issues": "https://github.com/charlesStOlive/filament-ui/issues"
             },
-            "time": "2026-11-24T22:30:47+00:00"
+            "time": "2026-12-21T13:12:47+00:00"
         },
         {
             "name": "chillerlan/php-qrcode",

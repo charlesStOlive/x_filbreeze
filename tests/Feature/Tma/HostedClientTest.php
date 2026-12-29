@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Tma;
 
+use App\Livewire\KnowledgeBaseModals;
 use App\Models\User;
 use CharlesStOlive\FilamentPermissionManager\Support\IsolatedPanels;
 use CharlesStOlive\FilamentPermissionManager\Support\SuperAdmin;
@@ -25,6 +26,7 @@ use CharlesStOlive\FilamentTma\Models\Ticket;
 use CharlesStOlive\FilamentTma\Models\TimeEntry;
 use CharlesStOlive\FilamentTma\Notifications\HostedInvitation;
 use CharlesStOlive\FilamentTma\Support\Addressables;
+use CharlesStOlive\FilamentTma\Support\Help;
 use CharlesStOlive\FilamentTma\Support\HostedAccounts;
 use CharlesStOlive\FilamentTma\Support\HostedPanel;
 use CharlesStOlive\FilamentTma\Support\Viewpoint;
@@ -35,6 +37,7 @@ use CharlesStOlive\FilamentTma\Workflow\TaskWorkflow;
 use CharlesStOlive\FilamentTma\Workflow\Timeline;
 use CharlesStOlive\FilamentTma\Workflow\TimeLog;
 use Filament\Facades\Filament;
+use Guava\FilamentKnowledgeBase\Facades\KnowledgeBase;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
@@ -452,6 +455,38 @@ class HostedClientTest extends TmaTestCase
     }
 
     /** Ce que le panel enregistre se décide ici : un écran de l'administration n'y arrive pas par accident. */
+    public function test_the_help_of_a_client_stops_at_what_concerns_them(): void
+    {
+        foreach (Help::CLIENT_PAGES as $page) {
+            $this->assertNotNull(KnowledgeBase::documentable($page, 'knowledge-base'), $page);
+        }
+
+        $ada = $this->person($this->abc);
+        $this->inExt($ada);
+        $this->assertNotContains('tma.taches.publication', TaskResource::getDocumentation());
+        $this->assertTrue(Help::action('tma.demarrer.jetons', 'Jetons')->isHidden());
+        $this->assertFalse(Help::action('tma.tickets.pause', 'Pause')->isHidden());
+
+        // Une page demandée à la main, par un lien ou par un appel fabriqué.
+        Livewire::test(KnowledgeBaseModals::class)
+            ->call('showDocumentation', 'permissions.roles')->assertSet('documentable', null)->assertNotified(__('ext.help_unavailable'))
+            ->call('showDocumentation', 'tma.demarrer')->assertSet('documentable', null)
+            ->call('showDocumentation', 'tma.tickets')->assertSee('Les tickets');
+        $this->actingAs($ada)->get('/aide')->assertForbidden();
+
+        $this->inAdmin($this->support());
+        $this->assertContains('tma.taches.publication', TaskResource::getDocumentation());
+        $this->assertFalse(Help::action('tma.demarrer.jetons', 'Jetons')->isHidden());
+    }
+
+    public function test_the_page_of_a_client_shows_its_help_menu(): void
+    {
+        $ada = $this->person($this->abc);
+
+        $this->actingAs($ada)->get(TicketResource::getUrl('index', panel: 'ext'))->assertOk()
+            ->assertSee('Qui doit agir')->assertDontSee('/aide');
+    }
+
     public function test_the_panel_only_has_the_screens_of_a_client(): void
     {
         $panel = Filament::getPanel('ext');

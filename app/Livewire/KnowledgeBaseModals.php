@@ -2,6 +2,8 @@
 
 namespace App\Livewire;
 
+use CharlesStOlive\FilamentTma\Support\Help;
+use Filament\Notifications\Notification;
 use Guava\FilamentKnowledgeBase\Livewire\Modals;
 
 /**
@@ -18,4 +20,16 @@ use Guava\FilamentKnowledgeBase\Livewire\Modals;
 class KnowledgeBaseModals extends Modals
 {
     public function onClose($id): void {}
+
+    /** Un client de l'espace EXT n'ouvre que les pages qui le concernent, quelle que soit celle qu'on demande. */
+    public function showDocumentation(string $id): void
+    {
+        if (! Help::isOpen($id)) {
+            Notification::make()->info()->title(__('ext.help_unavailable'))->send();
+
+            return;
+        }
+
+        parent::showDocumentation($id);
+    }
 }

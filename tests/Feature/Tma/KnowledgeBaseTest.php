@@ -47,7 +47,7 @@ class KnowledgeBaseTest extends TmaTestCase
 
         // Les « ? » : `Help::action('tma.…', __('…'))`, `['tma.…', __('…')]` ; les menus : getDocumentation().
         preg_match_all("/'(tma\\.[a-z.-]+)',\\s*__\\(/", $source, $hints);
-        preg_match_all('/getDocumentation\\(\\): array\\|string\\s*\\{\\s*return \\[([^\\]]*)\\]/', $source, $menus);
+        preg_match_all('/getDocumentation\\(\\): array\\|string\\s*\\{\\s*return (?:Help::menu\\()?\\[([^\\]]*)\\]/', $source, $menus);
         preg_match_all("/'(tma\\.[a-z.-]+)'/", implode(',', $menus[1]), $menuPages);
         $pages = array_unique([...$hints[1], ...$menuPages[1]]);
 

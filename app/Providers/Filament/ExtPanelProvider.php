@@ -14,6 +14,7 @@ use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Enums\Width;
 use Filament\Widgets\AccountWidget;
+use Guava\FilamentKnowledgeBase\Plugins\KnowledgeBaseCompanionPlugin;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -25,7 +26,7 @@ use Illuminate\View\Middleware\ShareErrorsFromSession;
 /**
  * L'espace EXT (/ext) : les clients sans application y suivent leurs tickets et leurs projets, comme dans une application
  * cliente (docs/ESPACE-EXT.md de filament-tma). Rien d'autre ne s'y enregistre : ni découverte des écrans de
- * `app/Filament`, ni autre plugin. Droits : `isolated_panels.ext` (config/filament-permission-manager.php).
+ * `app/Filament`, ni autre plugin que l'aide. Droits : `isolated_panels.ext` (config/filament-permission-manager.php).
  */
 class ExtPanelProvider extends PanelProvider
 {
@@ -54,6 +55,13 @@ class ExtPanelProvider extends PanelProvider
                     ->roleResource(false)
                     ->permissionResource(false),
                 FilamentTmaPlugin::make(),
+                // Le « ? » des écrans, sans le centre d'aide : seules les pages d'un client s'ouvrent (`Help::CLIENT_PAGES`).
+                KnowledgeBaseCompanionPlugin::make()
+                    ->knowledgeBasePanelId('knowledge-base')
+                    ->modalPreviews()
+                    ->slideOverPreviews()
+                    ->disableOpenDocumentationButton()
+                    ->disableKnowledgeBasePanelButton(),
             ])
             ->maxContentWidth(Width::Full)
             ->pages([
